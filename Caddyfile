@@ -1,0 +1,27 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	@pagina path / /index.html
+	header @pagina Cache-Control "no-cache"
+	@archivos path /img/* /vsl.mp4 /poster.jpg
+	header @archivos Cache-Control "public, max-age=86400"
+	handle /salud {
+		respond "ok" 200
+	}
+	handle {
+		file_server
+	}
+	handle_errors {
+		redir * / 302
+	}
+}
