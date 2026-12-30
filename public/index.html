@@ -7,6 +7,7 @@
 const WHATSAPP = '15559615943'; // número con código de país, solo dígitos. Ejemplo: 593987654321
 const MENSAJE = 'Hola, vi el video del Método BOOST y quiero agendar el diagnóstico gratuito de 30 minutos para mi academia.';
 const META_PIXEL_ID = '1642097757643941';  // número del píxel de Meta
+const FORMULARIO = 'https://app.growthconsulting.digital/v1/public/forms/bd7ae3b5-d18a-49d1-8e46-c005ff3045ec/page'; // enlace público del formulario de agenda
 // =========================
 document.documentElement.classList.add('wait');
 if(META_PIXEL_ID){
@@ -182,12 +183,12 @@ h1{font-size:clamp(34px,3.85vw,60px);max-width:17.6em;margin-top:14px}
 .cierre{position:relative;width:min(460px,94%);margin:104px 0 0 -14px}.fajo{display:block;width:82%;height:auto;opacity:.6}.reyf{position:absolute;right:0;bottom:4%;width:24%;height:auto}
 .panel{padding:clamp(24px,3.4vw,44px);border-radius:20px;background:#12151d;box-shadow:0 0 0 1px rgba(234,210,162,.3),0 50px 110px -50px #000}
 .panel h3{font-size:clamp(25px,2.7vw,34px);line-height:1.1;letter-spacing:-.038em}
-.panel ol{margin:26px 0 28px;display:grid;gap:16px}
-.panel li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;color:var(--soft)}
-.panel li b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#241746;color:var(--lav);font-size:16px}
-.aviso{display:grid;place-items:center;min-height:150px;padding:24px;border:1px dashed rgba(234,210,162,.5);border-radius:14px;text-align:center}
-.aviso b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--gold2)}.aviso p{margin-top:6px}
-.wa{width:100%}
+.panel .pasos{margin-top:14px;font-size:16px}
+.forma{margin-top:24px;padding:clamp(18px,2.4vw,28px);border-radius:14px;background:#fff;color:#1c1b29;color-scheme:light;min-height:420px}
+.forma .espera{color:#5b5872;font-size:15px}
+.aviso{display:grid;place-items:center;min-height:360px;text-align:center}
+.aviso b{display:block;font-size:21px;letter-spacing:-.02em}.aviso p{margin:6px 0 22px;color:#5b5872}
+.panel .otra{margin-top:18px;text-align:center}.otra a{display:inline-block;padding-block:10px;font-weight:600}
 
 /* ---------- Preguntas y pie ---------- */
 .faq .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 72px}
@@ -289,7 +290,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <span class="b l3" data-f="0.1" aria-hidden="true"><img src="img/billete-f3.webp" width="260" height="161" alt="" loading="lazy" decoding="async"></span>
 <span class="b l4" data-f="0.12" aria-hidden="true"><img src="img/billete-f1.webp" width="260" height="210" alt="" loading="lazy" decoding="async"></span>
 <div class="w">
-<header><a class="mark" href="#inicio">Growth <i class="serif">Consulting</i></a><a class="ghost later" data-wa="menu" href="#agenda">Agendar</a></header>
+<header><a class="mark" href="#inicio">Growth <i class="serif">Consulting</i></a><a class="ghost later" data-ir="menu" href="#reservar">Agendar</a></header>
 <div class="top">
 <p class="who">Para academias, institutos y centros de capacitación que ya tienen alumnos</p>
 <h1>Haz crecer tu academia 20% en 90&nbsp;días, o trabajamos <i class="serif">gratis</i> hasta lograrlo.</h1>
@@ -302,10 +303,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <div class="player">
 <video id="vsl" src="vsl.mp4" poster="poster.jpg" preload="metadata" playsinline></video>
 <button class="cover" id="cover" type="button" aria-label="Ver el video del Método BOOST, dura 2 minutos"><b>Inviertes en publicidad y tu academia no crece como debería.</b><span class="play"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Ver el video</span></button>
-<div class="fin" id="fin" hidden><b>¿Te identificaste?</b><a class="cta" data-wa="fin-video" href="#agenda">Agenda tu diagnóstico gratuito</a><button type="button" id="again">Ver de nuevo</button></div>
+<div class="fin" id="fin" hidden><b>¿Te identificaste?</b><a class="cta" data-ir="fin-video" href="#reservar">Agenda tu diagnóstico gratuito</a><button type="button" id="again">Ver de nuevo</button></div>
 </div>
 </div>
-<a class="cta under" id="heroCta" data-wa="portada" href="#agenda"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.5 10.2h17"/></svg>Agenda tu diagnóstico gratuito</a>
+<a class="cta under" id="heroCta" data-ir="portada" href="#reservar"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.5 10.2h17"/></svg>Agenda tu diagnóstico gratuito</a>
 <p class="sure">30 minutos por videollamada. Sales sabiendo dónde se pierden tus matrículas.<br><a href="#garantia">Garantía por escrito, con condiciones claras</a></p>
 </div>
 </div>
@@ -406,9 +407,11 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <div><h2>Descubre dónde se pierden tus matrículas.</h2>
 <p class="lead">En 30 minutos revisamos contigo cómo llega, cómo se atiende y cómo se matricula un interesado. Te llevas:</p>
 <ul class="take"><li>El punto donde más matrículas pierdes.</li><li>Una meta de crecimiento realista para tu academia.</li><li>Los primeros pasos para corregirlo, trabajes o no con nosotros.</li></ul><div class="cierre" aria-hidden="true"><img class="fajo" src="img/billete-orden.webp" width="900" height="538" alt="" loading="lazy" decoding="async"><img class="reyf" src="img/rey.webp" width="260" height="656" alt="" loading="lazy" decoding="async"></div></div>
-<div class="panel"><h3>Agenda tu diagnóstico estratégico gratuito</h3>
-<ol><li><b>1</b>Escríbenos por WhatsApp y responde unas preguntas cortas sobre tu academia.</li><li><b>2</b>Elige el día y la hora que te convengan.</li></ol>
-<a class="cta wa" id="waCta" data-wa="agenda" href="#agenda"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2a8.7 8.7 0 1 1 3.2 3z"/><path d="M9 8.3c-.6 3.3 3.3 7.2 6.7 6.7l.6-1.9-2.1-1-1 .9c-1-.5-1.8-1.3-2.2-2.2l.9-1-.9-2.1z"/></svg>Agendar por WhatsApp</a><div class="aviso" id="aviso" hidden><div><b>Falta conectar WhatsApp</b><p class="note">Escribe el número en WHATSAPP, al inicio del código.</p></div></div></div>
+<div class="panel" id="reservar"><h3>Agenda tu diagnóstico estratégico gratuito</h3>
+<p class="note pasos">Elige el día y la hora que te convengan y responde unas preguntas cortas.</p>
+<div class="forma"><p class="espera" id="espera">Cargando el formulario…</p><div id="formAgenda"></div>
+<div class="aviso" id="aviso" hidden><div><b>Abre el formulario para agendar</b><p>Se abre en una pestaña nueva.</p><a class="cta" id="abrir" target="_blank" rel="noopener" href="#reservar">Elegir día y hora</a></div></div></div>
+<p class="note otra" id="otra">¿Prefieres escribirnos? <a id="waCta" data-wa="agenda" href="#reservar">Agenda por WhatsApp</a></p></div>
 </div>
 </section>
 
@@ -426,7 +429,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 </section>
 </main>
 <footer class="note later"><div class="w"><span>© 2026 Growth Consulting</span><span>La garantía aplica según las condiciones acordadas por escrito con cada cliente.</span></div></footer>
-<div class="bar later" id="bar"><a class="cta" data-wa="barra-celular" href="#agenda">Agenda tu diagnóstico gratuito</a></div>
+<div class="bar later" id="bar"><a class="cta" data-ir="barra-celular" href="#reservar">Agenda tu diagnóstico gratuito</a></div>
 
 <script>
 {
@@ -445,7 +448,7 @@ const show=()=>{
   root.classList.remove('wait');
   document.querySelectorAll('.hero .later').forEach(e=>e.classList.add('pop'));
   bo.observe($('heroCta'));bo.observe($('agenda'));
-  medir();
+  medir();cargarForma();
 };
 const start=()=>{
   if(v.error)v.load();
@@ -465,13 +468,41 @@ fin.querySelector('a').addEventListener('click',()=>v.pause());
 // Quien toca el botón o la garantía antes de la mitad ve la página completa y llega a esa parte
 document.querySelectorAll('.top a').forEach(a=>a.addEventListener('click',show));
 
-/* ---------- WhatsApp: todos los botones de agendar abren la conversación ---------- */
+/* ---------- WhatsApp: segunda vía para agendar ---------- */
 const numero=WHATSAPP.replace(/\D/g,'');
 if(numero)document.querySelectorAll('[data-wa]').forEach(a=>{
   a.href='https://wa.me/'+numero+'?text='+encodeURIComponent(MENSAJE);a.target='_blank';a.rel='noopener';
   a.addEventListener('click',()=>{if(window.fbq)fbq('track','Contact',{content_name:'Diagnóstico gratuito',content_category:a.dataset.wa})});
 });
-else{$('waCta').hidden=true;$('aviso').hidden=false}
+else $('otra').hidden=true;
+
+/* ---------- Formulario de agenda (Sales Smart) ----------
+   Se dibuja dentro de la página con su propio código, así crece solo y conserva los datos de campaña.
+   Requiere que este dominio esté en "Dominios de tu página" del formulario; si no carga, queda el botón que lo abre aparte. */
+const forma=$('formAgenda'),ficha=(FORMULARIO.match(/forms\/([\w-]+)/)||[])[1];
+let pedido=false;
+const respaldo=()=>{forma.hidden=true;$('espera').hidden=true;$('aviso').hidden=false};
+$('abrir').href=FORMULARIO+location.search; // conserva los datos de campaña
+const cargarForma=()=>{
+  if(pedido)return;pedido=true;
+  const s=document.createElement('script'),t=setTimeout(respaldo,12000);
+  s.src=new URL(FORMULARIO).origin+'/v1/embed/v1.js';s.async=true;
+  s.dataset.form=ficha;s.dataset.target='#formAgenda';
+  s.onerror=()=>{clearTimeout(t);respaldo()};
+  s.onload=()=>{
+    const r=forma.shadowRoot;if(!r){clearTimeout(t);return respaldo()}
+    const mira=()=>{
+      if(r.querySelector('form,.cal')){clearTimeout(t);o.disconnect();forma.hidden=false;$('espera').hidden=$('aviso').hidden=true}
+      else if(r.querySelector('.bad')){clearTimeout(t);o.disconnect();respaldo()}
+    };
+    const o=new MutationObserver(mira);o.observe(r,{childList:true,subtree:true});mira();
+  };
+  document.head.append(s);
+};
+new ResizeObserver(()=>medir()).observe(forma);
+// Mediciones de Meta: Lead con el mismo identificador que envía el sistema (no se cuenta doble) y Schedule al reservar la cita
+addEventListener('salesmart:lead',e=>{if(window.fbq)fbq('track','Lead',{content_name:'Diagnóstico gratuito'},{eventID:e.detail.event_id})});
+addEventListener('salesmart:booking',()=>{if(window.fbq)fbq('track','Schedule',{content_name:'Diagnóstico gratuito'})});
 
 /* ---------- Botón fijo en celular ---------- */
 const vis={heroCta:true,agenda:false},bar=$('bar');
