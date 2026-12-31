@@ -187,7 +187,7 @@ h1{font-size:clamp(34px,3.85vw,60px);max-width:17.6em;margin-top:14px}
 .forma{margin-top:24px;padding:clamp(18px,2.4vw,28px);border-radius:14px;background:#fff;color:#1c1b29;color-scheme:light;min-height:420px}
 .forma .espera{color:#5b5872;font-size:15px}
 .aviso{display:grid;place-items:center;min-height:360px;text-align:center}
-.aviso b{display:block;font-size:21px;letter-spacing:-.02em}.aviso p{margin:6px 0 22px;color:#5b5872}
+.aviso b{display:block;font-size:21px;letter-spacing:-.02em}.aviso p{margin:6px 0 0;color:#5b5872}
 .panel .otra{margin-top:18px;text-align:center}.otra a{display:inline-block;padding-block:10px;font-weight:600}
 
 /* ---------- Preguntas y pie ---------- */
@@ -410,7 +410,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <div class="panel" id="reservar"><h3>Agenda tu diagnóstico estratégico gratuito</h3>
 <p class="note pasos">Elige el día y la hora que te convengan y responde unas preguntas cortas.</p>
 <div class="forma"><p class="espera" id="espera">Cargando el formulario…</p><div id="formAgenda"></div>
-<div class="aviso" id="aviso" hidden><div><b>Abre el formulario para agendar</b><p>Se abre en una pestaña nueva.</p><a class="cta" id="abrir" target="_blank" rel="noopener" href="#reservar">Elegir día y hora</a></div></div></div>
+<div class="aviso" id="aviso" hidden><div><b>No se pudo cargar el calendario</b><p>Recarga la página o agenda por WhatsApp aquí abajo.</p></div></div></div>
 <p class="note otra" id="otra">¿Prefieres escribirnos? <a id="waCta" data-wa="agenda" href="#reservar">Agenda por WhatsApp</a></p></div>
 </div>
 </section>
@@ -478,11 +478,10 @@ else $('otra').hidden=true;
 
 /* ---------- Formulario de agenda (Sales Smart) ----------
    Se dibuja dentro de la página con su propio código, así crece solo y conserva los datos de campaña.
-   Requiere que este dominio esté en "Dominios de tu página" del formulario; si no carga, queda el botón que lo abre aparte. */
+   Requiere que este dominio esté en "Dominios de tu página" del formulario; si no carga, se avisa y queda WhatsApp. */
 const forma=$('formAgenda'),ficha=(FORMULARIO.match(/forms\/([\w-]+)/)||[])[1];
 let pedido=false;
 const respaldo=()=>{forma.hidden=true;$('espera').hidden=true;$('aviso').hidden=false};
-$('abrir').href=FORMULARIO+location.search; // conserva los datos de campaña
 const cargarForma=()=>{
   if(pedido)return;pedido=true;
   const s=document.createElement('script'),t=setTimeout(respaldo,12000);
