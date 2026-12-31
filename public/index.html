@@ -14,6 +14,18 @@ if(META_PIXEL_ID){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init',META_PIXEL_ID);fbq('track','PageView');
 }
+// Recuerda en este navegador el primer y los últimos clics de campaña; el formulario de Sales Smart los manda con el registro
+try{
+  const K='ss_visits_v1',D=Date.now(),u={};
+  new URLSearchParams(location.search).forEach((v,k)=>{k=k.toLowerCase();if(/^(utm_[a-z0-9_]+|fbclid|gclid)$/.test(k))u[k]=v.slice(0,k.startsWith('utm_')?200:500)});
+  if(Object.keys(u).length){
+    let l=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(l))l=[];
+    const z=l[l.length-1],igual=z&&z.utm&&Object.keys(u).length===Object.keys(z.utm).length&&Object.keys(u).every(k=>z.utm[k]===u[k])&&(u.fbclid||u.gclid||D-z.at<18e5);
+    if(!igual)l.push({at:D,utm:u,url:location.href.split('#')[0].slice(0,500)});
+    if(l.length>5)l=[l[0],...l.slice(-4)];
+    localStorage.setItem(K,JSON.stringify(l));
+  }
+}catch(e){}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
@@ -499,9 +511,10 @@ const cargarForma=()=>{
   document.head.append(s);
 };
 new ResizeObserver(()=>medir()).observe(forma);
-// Mediciones de Meta: Lead con el mismo identificador que envía el sistema (no se cuenta doble) y Schedule al reservar la cita
+// Mediciones de Meta con el mismo identificador que envía el sistema, para que nada se cuente doble: Lead, registro completado y cita reservada
 addEventListener('salesmart:lead',e=>{if(window.fbq)fbq('track','Lead',{content_name:'Diagnóstico gratuito'},{eventID:e.detail.event_id})});
-addEventListener('salesmart:booking',()=>{if(window.fbq)fbq('track','Schedule',{content_name:'Diagnóstico gratuito'})});
+addEventListener('salesmart:registration',e=>{if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Diagnóstico gratuito'},{eventID:e.detail.event_id})});
+addEventListener('salesmart:booking',e=>{if(window.fbq)fbq('track','Schedule',{content_name:'Diagnóstico gratuito'},e.detail.event_id?{eventID:e.detail.event_id}:{})});
 
 /* ---------- Botón fijo en celular ---------- */
 const vis={heroCta:true,agenda:false},bar=$('bar');
