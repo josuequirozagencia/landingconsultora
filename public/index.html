@@ -480,11 +480,20 @@ fin.querySelector('a').addEventListener('click',()=>v.pause());
 // Quien toca el botón o la garantía antes de la mitad ve la página completa y llega a esa parte
 document.querySelectorAll('.top a').forEach(a=>a.addEventListener('click',show));
 
+/* ---------- Clic en cualquier botón de agendar ----------
+   Una sola vez por visita a la página: comparado con Schedule dice cuántos tocan el botón y no agendan.
+   No es Contact: ese evento es solo para WhatsApp. */
+let clicAgendar=false;
+document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',()=>{
+  if(clicAgendar||!window.fbq)return;clicAgendar=true;
+  fbq('trackCustom','ClicAgendar',{content_name:'Diagnóstico gratuito',content_category:a.dataset.ir});
+}));
+
 /* ---------- WhatsApp: segunda vía para agendar ---------- */
 const numero=WHATSAPP.replace(/\D/g,'');
 if(numero)document.querySelectorAll('[data-wa]').forEach(a=>{
   a.href='https://wa.me/'+numero+'?text='+encodeURIComponent(MENSAJE);a.target='_blank';a.rel='noopener';
-  a.addEventListener('click',()=>{if(window.fbq)fbq('track','Contact',{content_name:'Diagnóstico gratuito',content_category:a.dataset.wa})});
+  a.addEventListener('click',()=>{if(window.fbq)fbq('track','Contact',{content_name:'Diagnóstico gratuito',content_category:a.dataset.wa})},{once:true});
 });
 else $('otra').hidden=true;
 
