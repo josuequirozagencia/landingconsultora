@@ -177,10 +177,10 @@ h1{font-size:clamp(34px,3.85vw,60px);max-width:17.6em;margin-top:14px}
 /* ---------- Graduaciones: foto grande y miniaturas ---------- */
 .grad{overflow:clip;background:radial-gradient(50% 60% at 50% 62%,rgba(212,175,106,.14),transparent 76%),var(--bg)}
 .grad .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 60px;align-items:end}
-.galeria{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:18px;margin-top:clamp(36px,4.4vw,60px)}
+.galeria{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:18px;margin-top:clamp(36px,4.4vw,60px)}
 .galeria img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
 #fotoGrande{border-radius:18px;box-shadow:0 0 0 1px rgba(234,210,162,.4),0 50px 110px -50px #000}
-.minis{display:flex;flex-direction:column;gap:16px;height:0;min-height:100%;padding:3px;overflow:auto;scrollbar-width:none}
+.minis{display:flex;flex-direction:column;gap:12px;height:0;min-height:100%;padding:3px;overflow:auto;scrollbar-width:none}
 .minis button{flex:none;display:block;width:100%;padding:0;border:0;border-radius:11px;overflow:hidden;background:none;cursor:pointer;opacity:.7;transition:opacity .2s}
 .minis button:hover{opacity:.9}.minis button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--gold2)}
 .minis button:focus-visible{outline-offset:-3px}
@@ -268,7 +268,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 @media(max-width:820px){
  .grad .intro,.leak .intro,.tres .intro,.pains,.case .w,.papel,.fit .w,.book .w,.faq .w{grid-template-columns:minmax(0,1fr)}
  .cierre{display:none}
- .galeria{grid-template-columns:minmax(0,1fr);gap:10px}.minis{flex-direction:row;gap:12px;height:auto;min-height:0;margin-inline:-3px}.minis button{width:calc((100% - 36px)/4);min-width:76px}
+ .galeria{grid-template-columns:minmax(0,1fr);gap:10px}.minis{flex-direction:row;gap:12px;height:auto;min-height:0;margin-inline:-3px}.minis button{width:calc((100% - 60px)/6);min-width:70px}
  .circuito{grid-template-columns:minmax(0,1fr);gap:14px}.linea{left:49px;right:auto;top:20px;bottom:70px;width:10px;height:auto}
  .linea::before{inset:-64px 0 0;background:radial-gradient(circle,#ede9fe 0 2.6px,rgba(167,139,250,.5) 3.4px,transparent 5px) 50% 0/10px 32px repeat-y;animation-name:baja}@keyframes baja{to{transform:translate3d(0,64px,0)}}
  .sis{display:grid;grid-template-columns:78px minmax(0,1fr);gap:2px 18px;padding:18px 20px 18px 16px}.sis .llave{grid-row:1/3;align-self:center}.sis b{margin:0;font-size:22px}.sis em{top:20px;right:18px}
@@ -413,18 +413,20 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <section class="grad band" id="graduaciones">
 <div class="w">
 <div class="intro"><h2>Así se ve una academia llena.</h2>
-<p class="lead">Alumnos de una academia que trabaja con nosotros, el día de su graduación.</p></div>
+<p class="lead">Alumnos reales, el día de su graduación.</p></div>
 <div class="galeria">
 <img id="fotoGrande" src="img/graduacion-1.webp" width="1440" height="840" alt="Salón lleno de graduados con toga, birrete y estola" loading="lazy" decoding="async">
-<!-- Para sumar una foto: guárdala en img/ (proporción 12:7, .webp) y copia una línea <button>. -->
+<!-- Para sumar una foto: guárdala en img/ (proporción 12:7, .webp) y copia una línea <button> con su data-credito. -->
 <div class="minis" role="group" aria-label="Elige una foto de la graduación">
-<button type="button" aria-pressed="true"><img src="img/graduacion-1.webp" width="1440" height="840" alt="Salón lleno de graduados con toga, birrete y estola" loading="lazy" decoding="async"></button>
-<button type="button" aria-pressed="false"><img src="img/graduacion-2.webp" width="1440" height="840" alt="Graduados lanzan sus birretes al aire" loading="lazy" decoding="async"></button>
-<button type="button" aria-pressed="false"><img src="img/graduacion-3.webp" width="1440" height="840" alt="Orador frente a los graduados sentados con sus diplomas" loading="lazy" decoding="async"></button>
-<button type="button" aria-pressed="false"><img src="img/graduacion-4.webp" width="1440" height="840" alt="Filas de graduados de pie durante la ceremonia" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="true" data-credito="Foto real. Cliente: Centro de Estudio Profesional ESBOR."><img src="img/graduacion-1.webp" width="1440" height="840" alt="Salón lleno de graduados con toga, birrete y estola" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="false" data-credito="Foto real. Cliente: Centro de Estudio Profesional ESBOR."><img src="img/graduacion-2.webp" width="1440" height="840" alt="Graduados lanzan sus birretes al aire" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="false" data-credito="Foto real. Academia SICP."><img src="img/graduacion-5.webp" width="1200" height="700" alt="Graduadas con toga y estola blanca leen juntas durante la ceremonia" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="false" data-credito="Foto real. Cliente: Centro de Estudio Profesional ESBOR."><img src="img/graduacion-3.webp" width="1440" height="840" alt="Orador frente a los graduados sentados con sus diplomas" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="false" data-credito="Foto real. Academia SICP."><img src="img/graduacion-6.webp" width="1320" height="770" alt="Vista amplia del salón con los graduados de pie" loading="lazy" decoding="async"></button>
+<button type="button" aria-pressed="false" data-credito="Foto real. Cliente: Centro de Estudio Profesional ESBOR."><img src="img/graduacion-4.webp" width="1440" height="840" alt="Filas de graduados de pie durante la ceremonia" loading="lazy" decoding="async"></button>
 </div>
 </div>
-<p class="note credito">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p>
+<p class="note credito" id="credito" aria-live="polite">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p>
 </div>
 </section>
 
@@ -581,7 +583,7 @@ od.observe(document.querySelector('.circuito'));
 /* ---------- Fotos de graduación ---------- */
 const minis=[...document.querySelectorAll('.minis button')];
 minis.forEach(b=>b.addEventListener('click',()=>{
-  const i=b.querySelector('img'),f=$('fotoGrande');f.src=i.src;f.alt=i.alt;
+  const i=b.querySelector('img'),f=$('fotoGrande');f.src=i.src;f.alt=i.alt;$('credito').textContent=b.dataset.credito;
   minis.forEach(x=>x.setAttribute('aria-pressed',x===b));
 }));
 
