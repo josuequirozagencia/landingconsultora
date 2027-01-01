@@ -174,6 +174,17 @@ h1{font-size:clamp(34px,3.85vw,60px);max-width:17.6em;margin-top:14px}
 .case .note{color:#ede9fe;padding-top:18px;border-top:1px solid rgba(255,255,255,.3)}
 .case .tenue{opacity:.2}
 
+/* ---------- Graduaciones: foto de fondo y tira que admite más fotos ---------- */
+.grad{overflow:clip;background:var(--bg);padding-top:clamp(300px,40vw,600px)}
+.grad .fondo{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:clamp(420px,58vw,860px);object-fit:cover;object-position:50% 45%;-webkit-mask:linear-gradient(#000 48%,transparent 98%);mask:linear-gradient(#000 48%,transparent 98%)}
+.grad h2{max-width:13em;text-shadow:0 2px 30px #07080c}
+.grad .lead{margin-top:18px;color:var(--ink);text-shadow:0 1px 16px #07080c}
+.credito{margin-top:12px;font-size:13px}
+.grad .lead+.credito{text-shadow:0 1px 12px #07080c}
+.fotos{display:grid;grid-auto-flow:column;grid-auto-columns:30.5%;gap:20px;margin-top:clamp(36px,4vw,56px);padding-bottom:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.fotos li{scroll-snap-align:start}
+.fotos img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;border-radius:14px}
+
 /* ---------- Garantía: documento grabado ---------- */
 .deal{overflow:clip;background:radial-gradient(60% 70% at 50% 50%,rgba(212,175,106,.13),transparent 75%),var(--bg)}
 .papel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px 72px;align-items:end;padding:clamp(34px,5.4vw,76px);background:var(--s2);background-clip:padding-box;border:44px solid transparent;border-image:url(img/marco.svg) 60 / 44px round;box-shadow:0 60px 120px -50px #000}
@@ -266,6 +277,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
  .papel{border-width:30px;border-image-width:30px;padding:26px 22px}
 }
 @media(max-width:600px){
+ .grad{padding-top:250px}.grad .fondo{height:400px;object-position:42% 50%}.fotos{grid-auto-columns:84%;gap:12px;margin-right:-20px;padding-right:20px;scrollbar-width:none}
  .hero{background:radial-gradient(90% 46% at -12% 46%,rgba(124,58,237,.46),transparent 78%),radial-gradient(80% 40% at 112% 64%,rgba(212,175,106,.24),transparent 76%),var(--bg)}
  header{height:66px}.top{padding-block:6px 14px}.wait .top{padding-bottom:14px}
  h1{font-size:clamp(32px,9vw,37px);line-height:1.05}.sub{line-height:1.45}
@@ -394,6 +406,23 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px
 <div><h2>Medimos matrículas, no mensajes.</h2>
 <dl><div><dt>Inversión publicitaria por matrícula</dt><dd>$21,28</dd></div><div><dt>Valor contratado por esas matrículas</dt><dd>$36.600</dd></div></dl>
 <p class="note">Valor contratado durante los 6 meses del programa, no facturación mensual. Resultado de un cliente; el tuyo depende de tu oferta, tu precio y tu equipo.</p></div>
+</div>
+</section>
+
+<section class="grad band" id="graduaciones">
+<img class="fondo" src="img/graduacion-fondo.webp" width="1380" height="1000" alt="Graduados lanzan sus birretes al aire en el salón de la ceremonia" loading="lazy" decoding="async">
+<div class="w">
+<h2>Detrás de cada matrícula hay una graduación.</h2>
+<p class="lead">Para llenar un salón así, primero alguien tuvo que responder, dar seguimiento y matricular a tiempo.</p>
+<p class="note credito">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p>
+<!-- Para sumar una foto: guárdala en img/ (proporción 12:7, .webp) y copia una línea <li> con su crédito. -->
+<ul class="fotos" tabindex="0" aria-label="Fotos de graduaciones">
+<li><img src="img/graduacion-1.webp" width="1440" height="840" alt="Salón lleno de graduados con toga, birrete y estola" loading="lazy" decoding="async"><p class="note credito">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p></li>
+<li><img src="img/graduacion-5.webp" width="1200" height="700" alt="Graduadas con toga y estola blanca leen juntas durante la ceremonia" loading="lazy" decoding="async"><p class="note credito">Foto real. Academia SICP.</p></li>
+<li><img src="img/graduacion-3.webp" width="1440" height="840" alt="Orador frente a los graduados sentados con sus diplomas" loading="lazy" decoding="async"><p class="note credito">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p></li>
+<li><img src="img/graduacion-6.webp" width="1320" height="770" alt="Vista amplia del salón con los graduados de pie" loading="lazy" decoding="async"><p class="note credito">Foto real. Academia SICP.</p></li>
+<li><img src="img/graduacion-4.webp" width="1440" height="840" alt="Filas de graduados de pie durante la ceremonia" loading="lazy" decoding="async"><p class="note credito">Foto real. Cliente: Centro de Estudio Profesional ESBOR.</p></li>
+</ul>
 </div>
 </section>
 
